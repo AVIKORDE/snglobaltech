@@ -1,15 +1,13 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, BadgeCheck, Handshake, Leaf, ShieldCheck, Sprout, Truck, Users } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Briefcase, Globe2, Handshake, MapPin, Presentation, ShieldCheck, Sprout, Truck, Users } from 'lucide-react';
 import Button from '../../components/Button/Button';
 import SectionTitle from '../../components/SectionTitle/SectionTitle';
-import ProductCard from '../../components/ProductCard/ProductCard';
 import Reveal from '../../components/Reveal/Reveal';
 import { categories } from '../../data/categories';
-import { getFeaturedProducts } from '../../data/products';
 import { siteConfig } from '../../data/siteConfig';
 import { useSeo } from '../../hooks/useSeo';
-import { EASE, fadeUp, imageReveal, stagger } from '../../animations/variants';
+import { EASE, fadeUp, imageReveal, stagger, viewportOnce } from '../../animations/variants';
 import './Home.css';
 
 /* Company values from the supplied business details. */
@@ -124,25 +122,50 @@ function AboutPreview() {
   return (
     <section className="section about-preview">
       <div className="container about-preview__inner">
-        <Reveal className="about-preview__media" variants={imageReveal}>
-          <img src="/images/hero/corn-seedlings.webp" alt="Young maize seedlings growing in rich soil" loading="lazy" decoding="async" />
-          <div className="about-preview__media-card">
-            <Leaf size={22} aria-hidden="true" />
-            <p>International market exposure across more than 70 countries</p>
-          </div>
-        </Reveal>
         <div className="about-preview__content">
-          <SectionTitle
-            eyebrow="About SN Global Tech"
-            title="Nature's purity, delivered worldwide."
-            lead="Established in 2019, SN GlobalTech brings together four founders with experience across agricultural inputs, fresh fruits, cereals and grains, and herbal extract powders."
-          />
+          <Reveal>
+            <span className="eyebrow">Company Introduction</span>
+            <h2 className="about-preview__title">Introduction</h2>
+            <div className="about-preview__copy">
+              <p>
+                We are SN GlobalTech, an international export-import company committed to connecting agricultural
+                producers, quality products, and global markets. Our business spans agricultural inputs, including
+                pesticides and fertilizers, alongside fresh fruits, herbal extract powders and nutritional products,
+                cereals and grains.
+              </p>
+              <p>
+                We believe agriculture is more than a source of food and raw materials; it is the foundation of a
+                sustainable future. Through our focus on responsible agricultural trade, support for organic farming,
+                and the promotion of nature-derived agricultural products, we aim to contribute to a more sustainable
+                agricultural ecosystem while meeting the evolving needs of international markets.
+              </p>
+              <p>
+                By bringing together diverse agricultural products and global trade opportunities, we work to establish
+                meaningful connections between suppliers and buyers across borders. Our goal is to make quality
+                agricultural products accessible to international markets, encourage responsible farming practices,
+                and build lasting partnerships that create value for businesses, farming communities and future
+                generations.
+              </p>
+              <p>
+                At SN GlobalTech, we bring agriculture closer to the world, connecting its roots with global
+                opportunities.
+              </p>
+            </div>
+          </Reveal>
           <Reveal>
             <Button to="/about" variant="outline">
               Know More About Us
             </Button>
           </Reveal>
         </div>
+        <Reveal className="about-preview__media" variants={imageReveal}>
+          <img
+            src="/images/provided/categories/agricultural-inputs.jpeg"
+            alt="Hands protecting a young seedling in a farm field"
+            loading="lazy"
+            decoding="async"
+          />
+        </Reveal>
       </div>
     </section>
   );
@@ -200,29 +223,45 @@ function Categories() {
   );
 }
 
-function FeaturedProducts() {
-  const featured = getFeaturedProducts(8);
+function GlobalExperience() {
+  const statistics = [
+    { value: '15+', label: 'Years of Trade Experience', icon: Briefcase },
+    { value: '70+', label: 'Countries of Market Exposure', icon: Globe2 },
+    { value: '20', label: 'Countries Visited for Business', icon: MapPin },
+    { value: '25+', label: 'Trade Exhibitions and B2B Forums', icon: Presentation },
+  ];
+
   return (
-    <section className="section featured">
+    <section className="section global-experience">
       <div className="container">
-        <div className="featured__head">
-          <SectionTitle
-            eyebrow="Featured products"
-            title="A selection from our portfolio"
-            lead="Export-ready produce, extract powders and agricultural inputs taken directly from our product catalogues."
-            className="featured__title"
-          />
-          <Reveal>
-            <Link to="/products" className="link-underline">
-              View all products <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-          </Reveal>
-        </div>
-        <div className="grid grid--4">
-          {featured.map((p, i) => (
-            <ProductCard key={p.slug} product={p} index={i} />
+        <Reveal className="global-experience__intro">
+          <span className="eyebrow">Global Reach</span>
+          <h2>Our Global Experience</h2>
+          <p>
+            Our international exposure reflects years of engagement with global business environments and industry
+            networks. Through business visits and participation in trade exhibitions and B2B forums, we have gained
+            valuable insights into international markets and commercial opportunities.
+          </p>
+        </Reveal>
+        <motion.ul
+          className="global-experience__stats"
+          variants={stagger(0.08)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+        >
+          {statistics.map(({ value, label, icon: Icon }) => (
+            <motion.li key={label} className="global-experience__stat" variants={fadeUp}>
+              <div className="global-experience__stat-top">
+                <strong>{value}</strong>
+                <span className="global-experience__stat-icon">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+              </div>
+              <span className="global-experience__stat-label">{label}</span>
+            </motion.li>
           ))}
-        </div>
+        </motion.ul>
       </div>
     </section>
   );
@@ -321,7 +360,7 @@ export default function Home() {
       <Hero />
       <AboutPreview />
       <Categories />
-      <FeaturedProducts />
+      <GlobalExperience />
       <WhyChoose />
       <QualitySection />
       <CtaBand />
