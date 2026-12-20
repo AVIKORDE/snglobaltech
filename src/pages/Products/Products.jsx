@@ -10,43 +10,34 @@ import { products } from '../../data/products';
 import { useSeo } from '../../hooks/useSeo';
 import './Products.css';
 
-const ALL = 'all';
-
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
   const param = searchParams.get('category');
-  const active = param && categoryMap[param] ? param : ALL;
-  const activeCategory = active === ALL ? null : categoryMap[active];
+  const active = param && categoryMap[param] ? param : categories[0].key;
+  const activeCategory = categoryMap[active];
 
   useSeo({
-    title: activeCategory ? `${activeCategory.label} | Products` : 'Our Products',
-    description: activeCategory
-      ? activeCategory.description
-      : 'Browse the SN Global Tech catalogue: fresh fruits, pesticides and agricultural inputs, herbal extract powders, and cereals and grains.',
+    title: `${activeCategory.label} | Products`,
+    description: activeCategory.description,
   });
 
   const tabs = useMemo(
-    () => [
-      { key: ALL, label: 'All Products', count: products.length },
-      ...categories.map((c) => ({
+    () =>
+      categories.map((c) => ({
         key: c.key,
         label: c.shortLabel,
         count: products.filter((p) => p.category === c.key).length,
       })),
-    ],
     [],
   );
 
   const visible = useMemo(
-    () => (active === ALL ? products : products.filter((p) => p.category === active)),
+    () => products.filter((p) => p.category === active),
     [active],
   );
 
   const handleChange = useCallback(
-    (key) => {
-      if (key === ALL) setSearchParams({}, { replace: true });
-      else setSearchParams({ category: key }, { replace: true });
-    },
+    (key) => setSearchParams({ category: key }, { replace: true }),
     [setSearchParams],
   );
 
@@ -56,8 +47,8 @@ export default function Products() {
         eyebrow="Product catalogue"
         title="Our Products"
         lead="Export-ready fresh fruits, crop protection and plant nutrition inputs, herbal extract powders and cereals, all sourced from sustainably managed farms across India and packed to international standards."
-        image={activeCategory?.cover || '/images/hero/hero-field.webp'}
-        crumbs={activeCategory ? [{ label: 'Products', to: '/products' }, { label: activeCategory.label }] : [{ label: 'Products' }]}
+        image={activeCategory.cover}
+        crumbs={[{ label: 'Products', to: '/products' }, { label: activeCategory.label }]}
       />
 
       <section className="section products">
@@ -66,23 +57,21 @@ export default function Products() {
             <CategoryTabs options={tabs} value={active} onChange={handleChange} />
             <p className="products__count" aria-live="polite">
               Showing <strong>{visible.length}</strong> {visible.length === 1 ? 'product' : 'products'}
-              {activeCategory ? ` in ${activeCategory.label}` : ''}
+              {` in ${activeCategory.label}`}
             </p>
           </div>
 
           <AnimatePresence mode="wait">
-            {activeCategory && (
-              <motion.p
-                key={activeCategory.key}
-                className="products__category-desc"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25 }}
-              >
-                {activeCategory.description}
-              </motion.p>
-            )}
+            <motion.p
+              key={activeCategory.key}
+              className="products__category-desc"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.25 }}
+            >
+              {activeCategory.description}
+            </motion.p>
           </AnimatePresence>
 
           <LayoutGroup>

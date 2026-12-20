@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { categories } from '../../data/categories';
 import './Footer.css';
-
-const socialIcons = { linkedin: Linkedin, instagram: Instagram, facebook: Facebook };
 
 const quickLinks = [
   { label: 'Home', to: '/' },
@@ -31,18 +29,6 @@ export default function Footer() {
           </Link>
           <p className="site-footer__tagline">{siteConfig.tagline}</p>
           <p className="site-footer__desc">{siteConfig.description}</p>
-          <ul className="site-footer__social" aria-label="Social media">
-            {siteConfig.social.map((s) => {
-              const Icon = socialIcons[s.icon];
-              return (
-                <li key={s.label}>
-                  <a href={s.href} aria-label={s.label} target="_blank" rel="noreferrer">
-                    {Icon && <Icon size={18} />}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
         </div>
 
         <nav className="site-footer__col" aria-label="Quick links">
@@ -87,7 +73,6 @@ export default function Footer() {
             <li>
               <MapPin size={16} aria-hidden="true" />
               <address className="site-footer__address">
-                {contact.legalName && <span>{contact.legalName}</span>}
                 {contact.addressLines.map((line) => (
                   <span key={line}>{line}</span>
                 ))}

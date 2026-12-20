@@ -45,7 +45,7 @@ export default function Contact() {
     {
       icon: MapPin,
       title: 'Address',
-      lines: [{ label: contact.legalName, value: contact.addressLines.join(', ') }],
+      lines: [{ value: contact.addressLines.join(', ') }],
     },
   ];
 
@@ -81,7 +81,7 @@ export default function Contact() {
                     <h3>{title}</h3>
                     {lines.map((l) => (
                       <div key={l.value} className="contact-card__line">
-                        <span className="contact-card__label">{l.label}</span>
+                        {l.label && <span className="contact-card__label">{l.label}</span>}
                         {l.href ? (
                           <a href={l.href} className="contact-card__value">
                             {l.value}

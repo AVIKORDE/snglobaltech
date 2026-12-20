@@ -183,11 +183,9 @@ function CategoryCard({ category, size = 'large', index }) {
         <div className="category-card__media">
           <img src={category.cover} alt="" loading="lazy" decoding="async" />
         </div>
-        {size === 'large' && (
-          <div className="category-card__figure" aria-hidden="true">
-            <img src={category.image} alt="" loading="lazy" decoding="async" />
-          </div>
-        )}
+        <div className="category-card__figure" aria-hidden="true">
+          <img src={category.image} alt="" loading="lazy" decoding="async" />
+        </div>
         <div className="category-card__body">
           <span className="category-card__tagline">{category.tagline}</span>
           <h3 className="category-card__title">{category.label}</h3>
