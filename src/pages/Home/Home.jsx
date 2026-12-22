@@ -92,12 +92,10 @@ function Hero() {
           aria-hidden="true"
         >
           <div className="hero__card">
-            <img src="/images/site/fruit-assortment.webp" alt="" loading="eager" decoding="async" />
-            <span className="hero__card-chip">{siteConfig.tagline}</span>
+            <img src="/images/site/fruit-splash.jpg" alt="" loading="eager" decoding="async" />
           </div>
           <div className="hero__card hero__card--small">
-            <img src="/images/site/herbal-bowls.webp" alt="" loading="lazy" decoding="async" />
-            <span className="hero__card-label">Herbal Extract Powders</span>
+            <img src="/images/site/herbal-powders.jpg" alt="" loading="lazy" decoding="async" />
           </div>
         </motion.div>
       </div>
