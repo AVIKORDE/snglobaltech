@@ -62,3 +62,11 @@ body { top: 0 !important; }
   background: none !important;
   box-shadow: none !important;
 }
+
+/* Google's current hover highlight (the blue box over translated text). */
+[class*="VIpgJd-yAWNEb-VIpgJd-fmcmS"],
+[class*="VIpgJd-yAWNEb-VIpgJd-fmcmS"] * {
+  background: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
