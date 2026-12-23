@@ -95,8 +95,9 @@
 /* Headings scale with the card's width (cqi) so each stays on one line. */
 .about-mv__card { container-type: inline-size; }
 .about-mv__card h2 { font-size: clamp(1.15rem, 5.5cqi, 1.75rem); }
+/* One line in English only; translated headings are longer, so they may wrap instead of overflowing. */
 @media (min-width: 561px) {
-  .about-mv__card h2 { white-space: nowrap; }
+  html[lang='en'] .about-mv__card h2 { white-space: nowrap; }
 }
 .about-mv__card p { color: rgba(248, 246, 240, 0.8); line-height: 1.75; }
 
