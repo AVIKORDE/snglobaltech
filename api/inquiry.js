@@ -45,7 +45,8 @@ async function saveToSupabase(row) {
     method: 'POST',
     headers: {
       apikey: key,
-      Authorization: `Bearer ${key}`,
+      // New-style keys (sb_secret_...) are not JWTs and go in `apikey` only; legacy JWT keys also need Bearer.
+      ...(key.startsWith('sb_') ? {} : { Authorization: `Bearer ${key}` }),
       'Content-Type': 'application/json',
       Prefer: 'return=representation',
     },

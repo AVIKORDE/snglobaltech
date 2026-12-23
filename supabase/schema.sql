@@ -23,3 +23,8 @@ create index if not exists inquiries_status_idx on public.inquiries (status);
 -- Lock the table down: only the service key (used by the serverless function) can access it.
 alter table public.inquiries enable row level security;
 -- No policies = anon/authenticated keys are denied. The service role bypasses RLS.
+
+-- Newer Supabase projects don't grant table access automatically; let the service role use the table.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.inquiries to service_role;
+grant usage, select on all sequences in schema public to service_role;

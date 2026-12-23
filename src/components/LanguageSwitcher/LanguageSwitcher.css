@@ -1,0 +1,64 @@
+.lang-switch { position: relative; }
+.lang-switch__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 44px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  color: inherit;
+  background: rgba(255, 255, 255, 0.12);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: background-color var(--duration), color var(--duration), transform var(--duration) var(--ease);
+}
+.lang-switch__button:hover { transform: translateY(-1px); }
+.is-solid .lang-switch__button { background: var(--color-secondary-soft); color: var(--color-primary); }
+.lang-switch__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-end: 0;
+  z-index: 10;
+  min-width: 170px;
+  padding: var(--space-2);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.lang-switch__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: inherit;
+  text-align: start;
+}
+.lang-switch__option:hover,
+.lang-switch__option:focus-visible { background: var(--color-secondary-soft); color: var(--color-primary); }
+.lang-switch__note { padding: var(--space-2) var(--space-3) var(--space-1); color: var(--color-muted); font-size: var(--text-xs); }
+
+/* Google's translator adds a top banner and shifts the page down; keep the layout as designed. */
+body { top: 0 !important; }
+.skiptranslate iframe, iframe.skiptranslate { display: none !important; }
+
+/* Hide Google's "Original text" hover popup and the blue highlight it puts on translated text. */
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-te-balloon-frame,
+.VIpgJd-yAWNEb-L7lbkb,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-aZ2wEe-OiiCO { display: none !important; }
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}

@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import Button from '../Button/Button';
+import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher';
 import { navLinks, siteConfig } from '../../data/siteConfig';
 import { useScrolled } from '../../hooks/useScrolled';
 import { useTheme } from '../../hooks/useTheme';
@@ -23,7 +24,7 @@ function Brand({ onClick }) {
         </svg>
       </span>
       <span className="brand__text">
-        <span className="brand__name">SN Global Tech</span>
+        <span className="brand__name notranslate" translate="no">SN Global Tech</span>
         <span className="brand__tag">{siteConfig.tagline}</span>
       </span>
     </Link>
@@ -115,6 +116,7 @@ export default function Header() {
           <Button to="/contact" size="sm" className="site-header__cta">
             Get in Touch
           </Button>
+          <LanguageSwitcher />
           <button
             type="button"
             className="theme-toggle"
