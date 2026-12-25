@@ -27,7 +27,8 @@
   font-weight: 800;
   color: var(--color-on-primary);
 }
-.site-footer__logo-mark { color: var(--color-accent); display: inline-flex; }
+.site-footer__logo-mark { display: inline-flex; padding: 5px; border-radius: 10px; background: rgba(248, 246, 240, 0.96); }
+.site-footer__logo-mark img { width: 28px; height: 28px; }
 .site-footer__tagline {
   margin-top: var(--space-3);
   font-family: var(--font-heading);

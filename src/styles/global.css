@@ -74,17 +74,10 @@ h3 { font-size: var(--text-h3); line-height: var(--leading-snug); }
   gap: var(--space-2);
   font-family: var(--font-heading);
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   color: var(--color-secondary);
-}
-.eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 2px;
-  background: var(--color-accent);
-  border-radius: 2px;
 }
 .section--primary .eyebrow { color: var(--color-accent); }
 

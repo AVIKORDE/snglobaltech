@@ -37,12 +37,12 @@ const suppliedImages = {
   'neem-pesticide': 'neem-pesticide.jpg',
   'cold-press-neem-oil': 'cold-press-neem-oil.jpg',
   'sulphur-80-wdg-wp': 'sulphur-80-wdg-wp.webp',
-  'sulphur-99': 'sulphur-99.webp',
+  'sulphur-99': 'sulphur-99-new.webp',
   'silicon-spreader': 'silicon-spreader.jpeg',
-  'humic-acid': 'humic-acid.jpg',
-  'amino-acid': 'amino-acid.jpeg',
-  'fulvic-acid-powder': 'fulvic-acid-powder.jpg',
-  'green-seaweed': 'green-seaweed.avif',
+  'humic-acid': 'humic-acid-new.webp',
+  'amino-acid': 'amino-acid-new.webp',
+  'fulvic-acid-powder': 'fulvic-acid-powder-new.webp',
+  'green-seaweed': 'green-seaweed-new.webp',
   'boron-20': 'boron-20.jpg',
   'organic-granules': 'organic-granules.jpg',
   'edta-chelated-micronutrients': 'edta-chelated-micronutrients.jpg',
@@ -801,7 +801,14 @@ const grains = [
   },
 ];
 
-export const products = [...fruits, ...agriInputs, ...herbalExtracts, ...grains].map((p) => ({
+// Agriculture Inputs listed first, in this order; the rest follow in their original order.
+const agriInputsFirst = ['humic-acid', 'green-seaweed', 'amino-acid', 'sulphur-99', 'fulvic-acid-powder'];
+const agriInputsOrdered = [
+  ...agriInputsFirst.map((slug) => agriInputs.find((p) => p.slug === slug)).filter(Boolean),
+  ...agriInputs.filter((p) => !agriInputsFirst.includes(p.slug)),
+];
+
+export const products = [...fruits, ...agriInputsOrdered, ...herbalExtracts, ...grains].map((p) => ({
   ...p,
   image: suppliedImages[p.slug] ? `/images/provided/products/${suppliedImages[p.slug]}` : p.image,
   imageAlt: p.imageAlt || `${p.name} - ${p.type}`,

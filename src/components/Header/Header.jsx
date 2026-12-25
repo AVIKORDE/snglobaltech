@@ -15,13 +15,7 @@ function Brand({ onClick }) {
   return (
     <Link to="/" className="brand" onClick={onClick} aria-label={`${siteConfig.name} home`}>
       <span className="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="40" height="40">
-          <rect width="64" height="64" rx="16" fill="currentColor" opacity="0.12" />
-          <path
-            d="M18 44c0-14 10-24 28-26-2 16-10 26-26 28 1-6 4-11 9-15-7 3-10 8-11 13z"
-            fill="currentColor"
-          />
-        </svg>
+        <img src="/images/site/logo-mark.png" alt="" width="40" height="40" decoding="async" />
       </span>
       <span className="brand__text">
         <span className="brand__name notranslate" translate="no">SN Global Tech</span>

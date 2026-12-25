@@ -11,6 +11,11 @@ export const LANGUAGES = [
   { code: 'fr', label: 'Français', short: 'FR' },
   { code: 'es', label: 'Español', short: 'ES' },
   { code: 'ru', label: 'Русский', short: 'RU' },
+  { code: 'de', label: 'Deutsch', short: 'DE' },
+  { code: 'it', label: 'Italiano', short: 'IT' },
+  { code: 'tr', label: 'Türkçe', short: 'TR' },
+  { code: 'vi', label: 'Tiếng Việt', short: 'VI' },
+  { code: 'mn', label: 'Монгол', short: 'MN' },
   { code: 'ar', label: 'العربية', short: 'AR', rtl: true },
 ];
 
@@ -70,7 +75,7 @@ export function initTranslation() {
   window.googleTranslateElementInit = () => {
     // eslint-disable-next-line no-new
     new window.google.translate.TranslateElement(
-      { pageLanguage: 'en', includedLanguages: 'fr,es,ru,ar', autoDisplay: false },
+      { pageLanguage: 'en', includedLanguages: 'fr,es,ru,de,it,tr,vi,mn,ar', autoDisplay: false },
       'google_translate_element',
     );
   };

@@ -7,7 +7,6 @@ import './Footer.css';
 const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
-  { label: 'Products', to: '/products' },
   { label: 'Contact Us', to: '/contact' },
 ];
 
@@ -21,9 +20,7 @@ export default function Footer() {
         <div className="site-footer__brand">
           <Link to="/" className="site-footer__logo">
             <span className="site-footer__logo-mark" aria-hidden="true">
-              <svg viewBox="0 0 64 64" width="36" height="36">
-                <path d="M18 44c0-14 10-24 28-26-2 16-10 26-26 28 1-6 4-11 9-15-7 3-10 8-11 13z" fill="currentColor" />
-              </svg>
+              <img src="/images/site/logo-mark.png" alt="" width="36" height="36" decoding="async" />
             </span>
             {siteConfig.name}
           </Link>
