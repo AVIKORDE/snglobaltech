@@ -314,8 +314,7 @@ function QualitySection() {
           </Reveal>
         </div>
         <Reveal className="quality__media" variants={imageReveal}>
-          <img src="/images/site/wheat-field.webp" alt="Harvested wheat and cereal grains" loading="lazy" decoding="async" />
-          <img className="quality__media-float" src="/images/site/grape-vine.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <img src="/images/site/assorted-grains.jpg" alt="Wheat, rice, soybeans and corn" loading="lazy" decoding="async" />
         </Reveal>
       </div>
     </section>

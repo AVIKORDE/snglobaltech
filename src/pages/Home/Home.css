@@ -286,20 +286,14 @@
 }
 .quality__list svg { color: var(--color-accent); flex-shrink: 0; }
 .quality__media { position: relative; }
-.quality__media > img:first-child {
+.quality__media > img {
   width: 100%;
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
 }
-.quality__media-float {
-  position: absolute;
-  left: -10%;
-  bottom: -6%;
-  width: 46%;
-  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.4));
-}
+
 
 /* ===================== CTA BAND ===================== */
 .cta-band { padding-top: 0; }
@@ -329,7 +323,6 @@
 }
 @media (max-width: 820px) {
   .about-preview__inner, .quality__inner { grid-template-columns: 1fr; }
-  .quality__media > img:first-child { aspect-ratio: 4 / 3; }
   .categories__grid { grid-template-columns: 1fr; }
   .cta-band__card { flex-direction: column; align-items: flex-start; }
 }
